@@ -256,6 +256,18 @@ endef
 $(eval $(call KernelPackage,sound-soc-rockchip-i2s-tdm))
 
 
+define KernelPackage/sound-soc-rockchip-sai
+  TITLE:=Rockchip SAI support
+  DEPENDS:=@TARGET_rockchip +kmod-sound-soc-core
+  KCONFIG:=CONFIG_SND_SOC_ROCKCHIP_SAI
+  FILES:=$(LINUX_DIR)/sound/soc/rockchip/snd-soc-rockchip-sai.ko
+  AUTOLOAD:=$(call AutoProbe,snd-soc-rockchip-sai)
+  $(call AddDepends/sound)
+endef
+
+$(eval $(call KernelPackage,sound-soc-rockchip-sai))
+
+
 define KernelPackage/sound-soc-rockchip-spdif
   TITLE:=Rockchip S/PDIF support
   DEPENDS:=@TARGET_rockchip +kmod-sound-soc-core

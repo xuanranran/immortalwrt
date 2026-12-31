@@ -14,7 +14,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 
 --- a/drivers/pmdomain/rockchip/pm-domains.c
 +++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -1170,6 +1170,8 @@ static const struct rockchip_domain_info
+@@ -1232,6 +1232,8 @@ static const struct rockchip_domain_info
  };
  
  static const struct rockchip_domain_info rv1126_pm_domains[] = {

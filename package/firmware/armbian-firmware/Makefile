@@ -25,7 +25,11 @@ endef
 define Build/Compile
 endef
 
-Package/brcmfmac-firmware-4356-sdio = $(call Package/armbian-firmware-default,Broadcom BCM4356 FullMac SDIO firmware)
+define Package/brcmfmac-firmware-4356-sdio
+  $(call Package/armbian-firmware-default,Broadcom BCM4356 FullMac SDIO firmware)
+  PROVIDES:=cypress-firmware-4356-sdio
+  CONFLICTS:=cypress-firmware-4356-sdio
+endef
 define Package/brcmfmac-firmware-4356-sdio/install
 	$(INSTALL_DIR) $(1)/lib/firmware/brcm
 	$(INSTALL_DATA) \
